@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6f7">
+  <title>CodeCraft — Mini Language Compiler</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="CodeCraft home">
+      <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+      <span>CodeCraft</span>
+    </a>
+    <div class="header-note"><span class="status-dot"></span> Mini language compiler <span class="version">v1.0</span></div>
+  </header>
+
+  <main class="page">
+    <section class="intro">
+      <p class="eyebrow">COMPILER CONSTRUCTION PROJECT</p>
+      <h1>From source code to execution.</h1>
+      <p class="intro-copy">A small programming language, built from the ground up. Write a program, compile each phase, and inspect how it runs.</p>
+    </section>
+
+    <section class="workspace" aria-label="Compiler workspace">
+      <div class="panel editor-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Source program</h2>
+            <p>Write in the CodeCraft language</p>
+          </div>
+          <label class="sample-picker">
+            <span class="sr-only">Load sample program</span>
+            <select id="sample-select">
+              <option value="counter">Counter loop</option>
+              <option value="decisions">Decisions</option>
+              <option value="strings">Strings &amp; arithmetic</option>
+            </select>
+          </label>
+        </div>
+        <div class="editor-shell">
+          <pre id="line-numbers" class="line-numbers" aria-hidden="true">1</pre>
+          <textarea id="source-code" spellcheck="false" autocapitalize="off" autocomplete="off"
+            aria-label="CodeCraft source code" aria-describedby="language-hint"></textarea>
+        </div>
+        <div class="editor-footer">
+          <span id="language-hint">Semicolons end statements · <code>//</code> begins a comment</span>
+          <span id="source-count">0 chars</span>
+        </div>
+        <div class="editor-actions">
+          <div class="button-group">
+            <button id="clear-button" class="button button-quiet" type="button">Clear</button>
+            <button id="reset-button" class="button button-quiet" type="button">Reset sample</button>
+          </div>
+          <button id="compile-button" class="button button-primary" type="button">
+            <span>Compile program</span><span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="panel results-panel">
+        <div class="panel-heading result-heading">
+          <div>
+            <h2>Compiler output</h2>
+            <p id="compile-status" aria-live="polite">Ready when you are</p>
+          </div>
+          <span id="status-badge" class="status-badge">READY</span>
+        </div>
+        <div id="errors" class="errors" role="alert" hidden></div>
+        <div class="tab-list" role="tablist" aria-label="Compiler phases">
+          <button class="tab-button active" id="tab-tokens" role="tab" aria-selected="true" aria-controls="panel-tokens" data-tab="tokens">Tokens</button>
+          <button class="tab-button" id="tab-ast" role="tab" aria-selected="false" aria-controls="panel-ast" data-tab="ast">AST</button>
+          <button class="tab-button" id="tab-semantic" role="tab" aria-selected="false" aria-controls="panel-semantic" data-tab="semantic">Semantic</button>
+          <button class="tab-button" id="tab-symbols" role="tab" aria-selected="false" aria-controls="panel-symbols" data-tab="symbols">Symbols</button>
+          <button class="tab-button" id="tab-intermediate" role="tab" aria-selected="false" aria-controls="panel-intermediate" data-tab="intermediate">Three-address</button>
+          <button class="tab-button" id="tab-optimized" role="tab" aria-selected="false" aria-controls="panel-optimized" data-tab="optimized">Optimized</button>
+          <button class="tab-button" id="tab-generated" role="tab" aria-selected="false" aria-controls="panel-generated" data-tab="generated">Python</button>
+        </div>
+        <div class="output-area">
+          <section class="output-panel active" id="panel-tokens" role="tabpanel" aria-labelledby="tab-tokens" data-panel="tokens">
+            <div class="empty-state">Compile a program to see its tokens.</div>
+          </section>
+          <section class="output-panel" id="panel-ast" role="tabpanel" aria-labelledby="tab-ast" data-panel="ast" hidden>
+            <div class="empty-state">The syntax tree will appear here.</div>
+          </section>
+          <section class="output-panel" id="panel-semantic" role="tabpanel" aria-labelledby="tab-semantic" data-panel="semantic" hidden>
+            <div class="empty-state">Semantic analysis results will appear here.</div>
+          </section>
+          <section class="output-panel" id="panel-symbols" role="tabpanel" aria-labelledby="tab-symbols" data-panel="symbols" hidden>
+            <div class="empty-state">Declared variables will appear here.</div>
+          </section>
+          <section class="output-panel" id="panel-intermediate" role="tabpanel" aria-labelledby="tab-intermediate" data-panel="intermediate" hidden>
+            <div class="empty-state">Three-address instructions will appear here.</div>
+          </section>
+          <section class="output-panel" id="panel-optimized" role="tabpanel" aria-labelledby="tab-optimized" data-panel="optimized" hidden>
+            <div class="empty-state">Optimized instructions will appear here.</div>
+          </section>
+          <section class="output-panel" id="panel-generated" role="tabpanel" aria-labelledby="tab-generated" data-panel="generated" hidden>
+            <div class="empty-state">Generated Python will appear here.</div>
+          </section>
+        </div>
+        <section class="execution-section" aria-labelledby="execution-title">
+          <div class="execution-heading">
+            <h3 id="execution-title">Execution output</h3>
+            <span id="execution-status">Not run</span>
+          </div>
+          <pre id="execution-output" class="execution-output">Program output will appear here after compilation.</pre>
+        </section>
+      </div>
+    </section>
+    <footer class="page-footer">
+      <span>CodeCraft Mini Language</span>
+      <span>Lexer · Parser · Semantic analysis · Intermediate code · Optimization</span>
+    </footer>
+  </main>
+</body>
+</html>
